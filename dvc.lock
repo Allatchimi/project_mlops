@@ -9,12 +9,12 @@ stages:
       size: 91998
     - path: src/get_data.py
       hash: md5
-      md5: 692e0fd36f40b61dd9aa6448cee43824
-      size: 614
+      md5: 366be38affcfbf52e78ac2adfda95d1d
+      size: 581
     - path: src/load_data.py
       hash: md5
-      md5: 59087b176601bc9b91735c5fe6145b68
-      size: 933
+      md5: a31b76df9c3aa317bd069dfef0118ab9
+      size: 637
     outs:
     - path: data/raw/winequality.csv
       hash: md5
@@ -29,8 +29,8 @@ stages:
       size: 91998
     - path: src/split_data.py
       hash: md5
-      md5: ee73e55a3b67fedec93d414b61e332d2
-      size: 1126
+      md5: c2459d5a307d71bac380c779a73270b9
+      size: 1044
     outs:
     - path: data/processed/test_winequality.csv
       hash: md5
@@ -40,3 +40,35 @@ stages:
       hash: md5
       md5: 4bccf4d668cdc60115de42ba74d416ab
       size: 73633
+  train_and_evaluate:
+    cmd: python3 src/train_and_evaluate.py --config=params.yaml
+    deps:
+    - path: data/processed/test_winequality.csv
+      hash: md5
+      md5: 01718da3bd6e206060ed00667ca1a389
+      size: 18510
+    - path: data/processed/train_winequality.csv
+      hash: md5
+      md5: 4bccf4d668cdc60115de42ba74d416ab
+      size: 73633
+    - path: src/train_and_evaluate.py
+      hash: md5
+      md5: f113e95bf5fb1f295f3e445a554ad5af
+      size: 2560
+    params:
+      params.yaml:
+        estimators.ElasticNet.params.alpha: 0.88
+        estimators.ElasticNet.params.l1_ratio: 0.89
+    outs:
+    - path: report/params.json
+      hash: md5
+      md5: 0568f34313ba7c5e55128b75dbcbee5c
+      size: 43
+    - path: report/scores.json
+      hash: md5
+      md5: 27a5dd9805cbed3ca7d47f0e402b426f
+      size: 96
+    - path: saved_models/model.joblib
+      hash: md5
+      md5: e0a1443d25203484a64e42e815f74e30
+      size: 1279

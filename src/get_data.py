@@ -1,7 +1,6 @@
-import os
 import pandas as pd
 import argparse
-import yaml 
+import yaml
 
 def read_params(config_path):
     with open(config_path) as yaml_file:
@@ -10,9 +9,8 @@ def read_params(config_path):
 
 def get_data(config_path):
     config = read_params(config_path)
-    #print(config) 
     data_path = config["data_source"]["s3_source"]
-    df = pd.read_csv(data_path,sep =",", encoding = 'utf-8')
+    df = pd.read_csv(data_path, sep=",", encoding='utf-8')
     return df
 
 if __name__ == "__main__":
